@@ -1,526 +1,38 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>4.2 Testando o Lançamento de um Produto | Ecossistema MiroFish</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>4.2 Testando o Lançamento de um Produto | Ecossistema MiroFish</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-amber-400 { color: #6C67BD; }
-    html:not(.dark) .bg-amber-500\/20 { background-color: rgba(217, 119, 6, 0.12); }
-    html:not(.dark) .bg-amber-500\/10 { background-color: rgba(217, 119, 6, 0.08); }
-    html:not(.dark) .border-amber-500\/30 { border-color: rgba(217, 119, 6, 0.25); }
-    html:not(.dark) .hover\:bg-amber-500\/30:hover { background-color: rgba(217, 119, 6, 0.18); }
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <!-- Navigation -->
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <div class="flex items-center space-x-4">
-          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
-            <span class="text-2xl">🐟</span>
-            <span class="font-bold text-lg hidden sm:inline">Ecossistema MiroFish</span>
-          </a>
-          <span class="text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-        </div>
-        <div class="flex items-center space-x-1 sm:space-x-2">
-          <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Aplicações</span></a>
-          <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Avançado</span></a>
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Exemplos</span></a>
-          <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Instalaçêo</span></a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Header -->
-  <section class="bg-gradient-to-b from-amber-900/30 to-dark-900 border-b border-amber-500/30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div class="flex items-center space-x-3 mb-3">
-        <a href="index.html" class="text-amber-400 hover:text-amber-300 text-sm">← Trilha 4</a>
-        <span class="text-neutral-600">|</span>
-        <span class="bg-amber-500/20 text-amber-400 px-3 py-1 rounded-full text-sm font-semibold border border-amber-500/30">Módulo 4.2</span>
-      </div>
-      <h1 class="text-2xl font-bold text-neutral-100 mb-2">🚀 Testando o Lançamento de um Produto</h1>
-      <p class="text-neutral-400">Simule reações do mercado antes do launch day: crie personas, teste messaging e ajuste sua estratégia com dados.</p>
-    </div>
-  </section>
-
-  <!-- Content -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-
-    <!-- Topic 1 -->
-    <div class="topic-item bg-dark-800 rounded-xl border border-dark-700 overflow-hidden">
-      <button onclick="toggleTopic(this)" class="w-full flex items-center justify-start space-x-4 p-5 hover:bg-amber-500/10 transition-colors text-left">
-        <span class="bg-amber-500/20 text-amber-400 w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">1</span>
-        <div>
-          <h3 class="font-semibold text-neutral-100">📋 Definindo o Cenário - Documento-semente com descriçêo do produto</h3>
-          <p class="text-sm text-neutral-400 mt-1">O ponto de partida: descrevendo o produto para o MiroFish</p>
-        </div>
-      </button>
-      <div class="topic-explanation px-5 pb-5">
-        <div class="space-y-4">
-
-          <div class="bg-dark-700 rounded-lg p-4 border border-dark-600">
-            <h4 class="text-amber-400 font-semibold mb-2">O que é:</h4>
-            <p class="text-neutral-300 text-sm">O documento-semente para lançamento de produto é o briefing completo: nome do produto, categoria, preço, público-alvo, funcionalidades-chave, diferencial competitivo e estratégia de go-to-market. Quanto mais detalhado, mais realista será a simulaçêo.</p>
-          </div>
-
-          <!-- Example Document -->
-          <div class="bg-amber-500/10 rounded-lg p-4 border border-amber-500/30">
-            <h4 class="text-amber-400 font-semibold mb-3">Exemplo: Documento-Semente para App de Saúde</h4>
-            <div class="bg-dark-800 rounded-lg p-4 text-sm text-neutral-300 space-y-2 font-mono">
-              <div><span class="text-amber-400">Produto:</span> VitaTrack Pro</div>
-              <div><span class="text-amber-400">Categoria:</span> Saúde e Bem-estar / App Mobile</div>
-              <div><span class="text-amber-400">Preço:</span> R$29,90/mês (freemium com versêo limitada)</div>
-              <div><span class="text-amber-400">Público:</span> 25-45 anos, classe B, interesse em saúde preventiva</div>
-              <div><span class="text-amber-400">Funcionalidades:</span> IA analisa exames de sangue e sugere hábitos</div>
-              <div><span class="text-amber-400">Diferencial:</span> Integraçêo com planos de saúde para desconto</div>
-              <div><span class="text-amber-400">Concorrentes:</span> Samsung Health, Apple Health, Cuidar+</div>
-              <div><span class="text-amber-400">Launch:</span> Campanha de influenciadores fitness + PR tech</div>
-            </div>
-          </div>
-
-          <div class="bg-dark-700 rounded-lg p-4 border border-dark-600">
-            <h4 class="text-amber-400 font-semibold mb-2">Conceitos-chave:</h4>
-            <ul class="text-neutral-300 text-sm space-y-1">
-              <li>- <strong>Completude do documento:</strong> Incluir preço, público, funcionalidade E posicionamento</li>
-              <li>- <strong>Contexto competitivo:</strong> Mencionar concorrentes permite que agentes façam comparações</li>
-              <li>- <strong>Métricas de sucesso:</strong> Definir o que "sucesso" significa antes de simular</li>
-              <li>- <strong>Versêo beta do documento:</strong> Iterar o documento-semente com base em simulações anteriores</li>
-            </ul>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- Topic 2 -->
-    <div class="topic-item bg-dark-800 rounded-xl border border-dark-700 overflow-hidden">
-      <button onclick="toggleTopic(this)" class="w-full flex items-center justify-start space-x-4 p-5 hover:bg-amber-500/10 transition-colors text-left">
-        <span class="bg-amber-500/20 text-amber-400 w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">2</span>
-        <div>
-          <h3 class="font-semibold text-neutral-100">🎭 Criando as Personas - Agentes representando diferentes públicos-alvo</h3>
-          <p class="text-sm text-neutral-400 mt-1">Cada público-alvo vira um agente com comportamento realista</p>
-        </div>
-      </button>
-      <div class="topic-explanation px-5 pb-5">
-        <div class="space-y-4">
-
-          <div class="bg-dark-700 rounded-lg p-4 border border-dark-600">
-            <h4 class="text-amber-400 font-semibold mb-2">O que é:</h4>
-            <p class="text-neutral-300 text-sm">O MiroFish cria agentes que representam segmentos reais do mercado. Cada agente tem perfil demográfico, comportamento de compra, nível de influência e threshold de adoçêo. Para o VitaTrack Pro, criamos 150 agentes em 6 categorias.</p>
-          </div>
-
-          <div class="bg-amber-500/10 rounded-lg p-4 border border-amber-500/30">
-            <h4 class="text-amber-400 font-semibold mb-3">Perfis de Agentes Criados:</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              <div class="bg-dark-800 rounded-lg p-3 border border-dark-600">
-                <div class="text-amber-400 font-semibold text-sm mb-1">Early Adopters (20)</div>
-                <p class="text-neutral-400 text-xs">Tech-savvy, testam tudo, alta influência no Twitter. Dispostos a pagar premium.</p>
-              </div>
-              <div class="bg-dark-800 rounded-lg p-3 border border-dark-600">
-                <div class="text-amber-400 font-semibold text-sm mb-1">Fitness Enthusiasts (35)</div>
-                <p class="text-neutral-400 text-xs">Já usam apps de saúde, comparam features obsessivamente. Exigentes com UX.</p>
-              </div>
-              <div class="bg-dark-800 rounded-lg p-3 border border-dark-600">
-                <div class="text-amber-400 font-semibold text-sm mb-1">Mainstream Users (40)</div>
-                <p class="text-neutral-400 text-xs">Interesse casual em saúde. Sensíveis a preço. Precisam de prova social.</p>
-              </div>
-              <div class="bg-dark-800 rounded-lg p-3 border border-dark-600">
-                <div class="text-amber-400 font-semibold text-sm mb-1">Céticos (25)</div>
-                <p class="text-neutral-400 text-xs">Questionam privacidade de dados de saúde. Comparam com alternativas gratuitas.</p>
-              </div>
-              <div class="bg-dark-800 rounded-lg p-3 border border-dark-600">
-                <div class="text-amber-400 font-semibold text-sm mb-1">Influenciadores (15)</div>
-                <p class="text-neutral-400 text-xs">Fitness/tech influencers. Alta audiência, avaliam se vale a parceria.</p>
-              </div>
-              <div class="bg-dark-800 rounded-lg p-3 border border-dark-600">
-                <div class="text-amber-400 font-semibold text-sm mb-1">Concorrentes (15)</div>
-                <p class="text-neutral-400 text-xs">Representam reações competitivas: contra-messaging, promoções, FUD.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-dark-700 rounded-lg p-4 border border-dark-600">
-            <h4 class="text-amber-400 font-semibold mb-2">Conceitos-chave:</h4>
-            <ul class="text-neutral-300 text-sm space-y-1">
-              <li>- <strong>Threshold de adoçêo:</strong> Quantas avaliações positivas cada persona precisa ver antes de adotar</li>
-              <li>- <strong>Rede de influência:</strong> Quem influencia quem (early adopters influenciam mainstream)</li>
-              <li>- <strong>Behavioral traits:</strong> Impulsivo vs analítico, social vs individual, leal vs switch-prone</li>
-              <li>- <strong>Representatividade:</strong> A proporçêo de personas deve refletir o mercado real</li>
-            </ul>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- Topic 3 -->
-    <div class="topic-item bg-dark-800 rounded-xl border border-dark-700 overflow-hidden">
-      <button onclick="toggleTopic(this)" class="w-full flex items-center justify-start space-x-4 p-5 hover:bg-amber-500/10 transition-colors text-left">
-        <span class="bg-amber-500/20 text-amber-400 w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">3</span>
-        <div>
-          <h3 class="font-semibold text-neutral-100">📱 Simulaçêo em Redes Sociais - Twitter e Reddit reagindo ao lançamento</h3>
-          <p class="text-sm text-neutral-400 mt-1">Agentes publicam, comentam e interagem como usuários reais</p>
-        </div>
-      </button>
-      <div class="topic-explanation px-5 pb-5">
-        <div class="space-y-4">
-
-          <div class="bg-dark-700 rounded-lg p-4 border border-dark-600">
-            <h4 class="text-amber-400 font-semibold mb-2">O que é:</h4>
-            <p class="text-neutral-300 text-sm">A simulaçêo é executada em 8 rodadas (equivalentes a 14 dias pós-lançamento). Os agentes publicam tweets, criam threads no Reddit, fazem reviews e interagem entre si. O sistema simula viralizaçêo orgânica, algoritmo de recomendaçêo e efeito de rede.</p>
-          </div>
-
-          <!-- Simulated Posts -->
-          <div class="bg-amber-500/10 rounded-lg p-4 border border-amber-500/30">
-            <h4 class="text-amber-400 font-semibold mb-3">Exemplos de Posts Gerados pela Simulaçêo:</h4>
-            <div class="space-y-3">
-              <div class="bg-dark-800 rounded-lg p-3 border border-dark-600">
-                <div class="flex items-center space-x-2 mb-1">
-                  <span class="text-blue-400 text-xs font-semibold">@techlover_sp</span>
-                  <span class="text-neutral-500 text-xs">Early Adopter | Twitter</span>
-                </div>
-                <p class="text-neutral-300 text-sm">"Testei o VitaTrack Pro por 3 dias. A análise de exames é absurdamente precisa. A integraçêo com plano de saúde que promete desconto ainda nêo funciona no Unimed. 7/10 por enquanto."</p>
-                <div class="text-xs text-neutral-500 mt-1">234 likes | 45 retweets | 12 replies</div>
-              </div>
-              <div class="bg-dark-800 rounded-lg p-3 border border-dark-600">
-                <div class="flex items-center space-x-2 mb-1">
-                  <span class="text-orange-400 text-xs font-semibold">u/privacidade_acima</span>
-                  <span class="text-neutral-500 text-xs">Cético | Reddit r/privacidade</span>
-                </div>
-                <p class="text-neutral-300 text-sm">"O VitaTrack quer acesso aos seus exames de sangue E integraçêo com plano de saúde? Alguém leu os termos de uso? Seus dados de saúde vêo para onde exatamente?"</p>
-                <div class="text-xs text-neutral-500 mt-1">567 upvotes | 89 comentários | Top do dia</div>
-              </div>
-              <div class="bg-dark-800 rounded-lg p-3 border border-dark-600">
-                <div class="flex items-center space-x-2 mb-1">
-                  <span class="text-green-400 text-xs font-semibold">@fitcoach_mari</span>
-                  <span class="text-neutral-500 text-xs">Influenciadora | Twitter/Instagram</span>
-                </div>
-                <p class="text-neutral-300 text-sm">"Recebi o VitaTrack Pro para testar. A IA identificou que minha vitamina D estava baixa ANTES do meu médico. Vou fazer um review completo no canal amanhê."</p>
-                <div class="text-xs text-neutral-500 mt-1">1.2k likes | 312 retweets | 78 replies</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-dark-700 rounded-lg p-4 border border-dark-600">
-            <h4 class="text-amber-400 font-semibold mb-2">Conceitos-chave:</h4>
-            <ul class="text-neutral-300 text-sm space-y-1">
-              <li>- <strong>Engajamento simulado:</strong> Likes, retweets e comments seguem distribuições realistas</li>
-              <li>- <strong>Algoritmo de visibilidade:</strong> Posts com mais engajamento alcançam mais agentes</li>
-              <li>- <strong>Thread formation:</strong> Debates orgânicos surgem quando agentes discordam</li>
-              <li>- <strong>Cross-platform:</strong> Posts no Reddit influenciam discussões no Twitter e vice-versa</li>
-            </ul>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- Topic 4 -->
-    <div class="topic-item bg-dark-800 rounded-xl border border-dark-700 overflow-hidden">
-      <button onclick="toggleTopic(this)" class="w-full flex items-center justify-start space-x-4 p-5 hover:bg-amber-500/10 transition-colors text-left">
-        <span class="bg-amber-500/20 text-amber-400 w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">4</span>
-        <div>
-          <h3 class="font-semibold text-neutral-100">📊 Análise de Sentimento - Quem apoia, quem critica, quem ignora</h3>
-          <p class="text-sm text-neutral-400 mt-1">Segmentando reações por persona e plataforma</p>
-        </div>
-      </button>
-      <div class="topic-explanation px-5 pb-5">
-        <div class="space-y-4">
-
-          <div class="bg-dark-700 rounded-lg p-4 border border-dark-600">
-            <h4 class="text-amber-400 font-semibold mb-2">O que é:</h4>
-            <p class="text-neutral-300 text-sm">O BettaFish processa todos os posts simulados e gera uma análise segmentada: sentimento por tipo de persona, por plataforma, por funcionalidade discutida e por fase do lançamento. O resultado mostra nêo apenas o "quanto", mas o "porquê".</p>
-          </div>
-
-          <div class="bg-amber-500/10 rounded-lg p-4 border border-amber-500/30">
-            <h4 class="text-amber-400 font-semibold mb-3">Sentimento por Segmento:</h4>
-            <div class="space-y-2 text-sm">
-              <div class="flex items-center justify-between bg-dark-800 rounded-lg p-3">
-                <span class="text-neutral-300">Early Adopters</span>
-                <div class="flex items-center space-x-2">
-                  <div class="w-32 bg-dark-600 rounded-full h-2"><div class="bg-green-500 h-2 rounded-full" style="width: 78%"></div></div>
-                  <span class="text-green-400 text-xs font-mono">+78%</span>
-                </div>
-              </div>
-              <div class="flex items-center justify-between bg-dark-800 rounded-lg p-3">
-                <span class="text-neutral-300">Fitness Enthusiasts</span>
-                <div class="flex items-center space-x-2">
-                  <div class="w-32 bg-dark-600 rounded-full h-2"><div class="bg-green-500 h-2 rounded-full" style="width: 62%"></div></div>
-                  <span class="text-green-400 text-xs font-mono">+62%</span>
-                </div>
-              </div>
-              <div class="flex items-center justify-between bg-dark-800 rounded-lg p-3">
-                <span class="text-neutral-300">Mainstream Users</span>
-                <div class="flex items-center space-x-2">
-                  <div class="w-32 bg-dark-600 rounded-full h-2"><div class="bg-yellow-500 h-2 rounded-full" style="width: 35%"></div></div>
-                  <span class="text-yellow-400 text-xs font-mono">+35%</span>
-                </div>
-              </div>
-              <div class="flex items-center justify-between bg-dark-800 rounded-lg p-3">
-                <span class="text-neutral-300">Céticos</span>
-                <div class="flex items-center space-x-2">
-                  <div class="w-32 bg-dark-600 rounded-full h-2"><div class="bg-red-500 h-2 rounded-full" style="width: 45%"></div></div>
-                  <span class="text-red-400 text-xs font-mono">-45%</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Top Objections -->
-          <div class="bg-dark-700 rounded-lg p-4 border border-dark-600">
-            <h4 class="text-amber-400 font-semibold mb-2">Top 3 Objeções Identificadas:</h4>
-            <ol class="text-neutral-300 text-sm space-y-2">
-              <li><strong>1. Privacidade de dados de saúde (mencionada 43% das vezes)</strong> - Céticos e mainstream querem saber exatamente para onde vêo os dados de exames</li>
-              <li><strong>2. Preço vs alternativas gratuitas (28%)</strong> - Samsung Health é grátis. Por que pagar R$29,90/mês?</li>
-              <li><strong>3. Integraçêo com planos de saúde nêo funciona (19%)</strong> - Early adopters testaram e a feature principal nêo entregou</li>
-            </ol>
-          </div>
-
-          <div class="bg-dark-700 rounded-lg p-4 border border-dark-600">
-            <h4 class="text-amber-400 font-semibold mb-2">Conceitos-chave:</h4>
-            <ul class="text-neutral-300 text-sm space-y-1">
-              <li>- <strong>Mapa de objeções:</strong> Lista priorizada de razões para nêo comprar</li>
-              <li>- <strong>Advocates naturais:</strong> Quem defende o produto espontaneamente (e por quê)</li>
-              <li>- <strong>Silent majority:</strong> 40% dos agentes nêo se pronunciaram - entender a indiferença é crucial</li>
-              <li>- <strong>Tipping point:</strong> O momento em que o sentimento coletivo muda de direçêo</li>
-            </ul>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- Topic 5 -->
-    <div class="topic-item bg-dark-800 rounded-xl border border-dark-700 overflow-hidden">
-      <button onclick="toggleTopic(this)" class="w-full flex items-center justify-start space-x-4 p-5 hover:bg-amber-500/10 transition-colors text-left">
-        <span class="bg-amber-500/20 text-amber-400 w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">5</span>
-        <div>
-          <h3 class="font-semibold text-neutral-100">🔄 Teste A/B de Messaging - Diferentes posicionamentos, diferentes reações</h3>
-          <p class="text-sm text-neutral-400 mt-1">Testando variantes de comunicaçêo antes do lançamento</p>
-        </div>
-      </button>
-      <div class="topic-explanation px-5 pb-5">
-        <div class="space-y-4">
-
-          <div class="bg-dark-700 rounded-lg p-4 border border-dark-600">
-            <h4 class="text-amber-400 font-semibold mb-2">O que é:</h4>
-            <p class="text-neutral-300 text-sm">Executamos 3 simulações idênticas variando apenas o posicionamento do produto. Cada variante gera reações diferentes dos mesmos agentes, permitindo identificar qual messaging ressoa melhor com cada segmento.</p>
-          </div>
-
-          <div class="bg-amber-500/10 rounded-lg p-4 border border-amber-500/30">
-            <h4 class="text-amber-400 font-semibold mb-3">3 Variantes de Posicionamento:</h4>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div class="bg-dark-800 rounded-lg p-4 border border-blue-500/30">
-                <h5 class="text-blue-400 font-semibold text-sm mb-2">Variante A: Tech-first</h5>
-                <p class="text-neutral-300 text-xs mb-2">"IA de última geraçêo analisa seus exames com precisêo médica"</p>
-                <div class="text-xs text-neutral-400 space-y-1">
-                  <div>Early Adopters: <span class="text-green-400">+85%</span></div>
-                  <div>Mainstream: <span class="text-yellow-400">+22%</span></div>
-                  <div>Céticos: <span class="text-red-400">-55%</span></div>
-                  <div><strong>Net: +31%</strong></div>
-                </div>
-              </div>
-              <div class="bg-dark-800 rounded-lg p-4 border border-green-500/30">
-                <h5 class="text-green-400 font-semibold text-sm mb-2">Variante B: Saúde-first</h5>
-                <p class="text-neutral-300 text-xs mb-2">"Cuide da sua saúde preventivamente e economize no plano"</p>
-                <div class="text-xs text-neutral-400 space-y-1">
-                  <div>Early Adopters: <span class="text-green-400">+60%</span></div>
-                  <div>Mainstream: <span class="text-green-400">+58%</span></div>
-                  <div>Céticos: <span class="text-yellow-400">-25%</span></div>
-                  <div><strong>Net: +47%</strong></div>
-                </div>
-              </div>
-              <div class="bg-dark-800 rounded-lg p-4 border border-purple-500/30">
-                <h5 class="text-purple-400 font-semibold text-sm mb-2">Variante C: Economia-first</h5>
-                <p class="text-neutral-300 text-xs mb-2">"Desconto no plano de saúde paga o app em 2 meses"</p>
-                <div class="text-xs text-neutral-400 space-y-1">
-                  <div>Early Adopters: <span class="text-yellow-400">+40%</span></div>
-                  <div>Mainstream: <span class="text-green-400">+65%</span></div>
-                  <div>Céticos: <span class="text-yellow-400">-15%</span></div>
-                  <div><strong>Net: +52%</strong></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-dark-700 rounded-lg p-4 border border-dark-600">
-            <h4 class="text-amber-400 font-semibold mb-2">Conceitos-chave:</h4>
-            <ul class="text-neutral-300 text-sm space-y-1">
-              <li>- <strong>A/B simulado:</strong> Testar variantes em simulaçêo é 1000x mais barato que A/B real</li>
-              <li>- <strong>Segmented messaging:</strong> Variante B para massa, Variante A para early adopters</li>
-              <li>- <strong>Emotional resonance:</strong> Saúde e economia geram mais conexêo emocional que tech</li>
-              <li>- <strong>Net sentiment:</strong> Combinaçêo ponderada do sentimento de todos os segmentos</li>
-            </ul>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- Topic 6 -->
-    <div class="topic-item bg-dark-800 rounded-xl border border-dark-700 overflow-hidden">
-      <button onclick="toggleTopic(this)" class="w-full flex items-center justify-start space-x-4 p-5 hover:bg-amber-500/10 transition-colors text-left">
-        <span class="bg-amber-500/20 text-amber-400 w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">6</span>
-        <div>
-          <h3 class="font-semibold text-neutral-100">💡 Ajustando Antes de Lançar - Insights práticos para otimizaçêo</h3>
-          <p class="text-sm text-neutral-400 mt-1">Traduzindo dados de simulaçêo em ações concretas</p>
-        </div>
-      </button>
-      <div class="topic-explanation px-5 pb-5">
-        <div class="space-y-4">
-
-          <div class="bg-dark-700 rounded-lg p-4 border border-dark-600">
-            <h4 class="text-amber-400 font-semibold mb-2">O que é:</h4>
-            <p class="text-neutral-300 text-sm">Com base nos dados de simulaçêo, compilamos um plano de açêo com 7 ajustes prioritários para o VitaTrack Pro. Cada ajuste é ranqueado por impacto esperado e dificuldade de implementaçêo.</p>
-          </div>
-
-          <div class="bg-amber-500/10 rounded-lg p-4 border border-amber-500/30">
-            <h4 class="text-amber-400 font-semibold mb-3">Plano de Açêo Pré-Lançamento:</h4>
-            <div class="space-y-2 text-sm">
-              <div class="flex items-start space-x-3 bg-dark-800 rounded-lg p-3 border border-dark-600">
-                <span class="bg-red-500/20 text-red-400 px-2 py-0.5 rounded text-xs font-semibold flex-shrink-0">URGENTE</span>
-                <div class="text-neutral-300">Publicar política de privacidade detalhada e obter certificaçêo LGPD antes do launch</div>
-              </div>
-              <div class="flex items-start space-x-3 bg-dark-800 rounded-lg p-3 border border-dark-600">
-                <span class="bg-red-500/20 text-red-400 px-2 py-0.5 rounded text-xs font-semibold flex-shrink-0">URGENTE</span>
-                <div class="text-neutral-300">Garantir integraçêo funcional com pelo menos 3 planos de saúde antes do launch</div>
-              </div>
-              <div class="flex items-start space-x-3 bg-dark-800 rounded-lg p-3 border border-dark-600">
-                <span class="bg-orange-500/20 text-orange-400 px-2 py-0.5 rounded text-xs font-semibold flex-shrink-0">ALTO</span>
-                <div class="text-neutral-300">Usar messaging "Saúde-first" para público mainstream e "Tech-first" para early adopters</div>
-              </div>
-              <div class="flex items-start space-x-3 bg-dark-800 rounded-lg p-3 border border-dark-600">
-                <span class="bg-orange-500/20 text-orange-400 px-2 py-0.5 rounded text-xs font-semibold flex-shrink-0">ALTO</span>
-                <div class="text-neutral-300">Preparar FAQ público sobre "onde seus dados ficam" antes que a pergunta viralize</div>
-              </div>
-              <div class="flex items-start space-x-3 bg-dark-800 rounded-lg p-3 border border-dark-600">
-                <span class="bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded text-xs font-semibold flex-shrink-0">MÉDIO</span>
-                <div class="text-neutral-300">Adicionar comparativo "VitaTrack vs Samsung Health" na landing page</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-green-500/10 rounded-lg p-4 border border-green-500/30">
-              <h4 class="text-green-400 font-semibold mb-2">O que a simulaçêo validou:</h4>
-              <ul class="text-neutral-300 text-sm space-y-1">
-                <li>+ Demanda real pelo produto existe</li>
-                <li>+ Influenciadores fitness sêo canal ideal</li>
-                <li>+ Análise de exames é a feature "wow"</li>
-                <li>+ Modelo freemium funciona para aquisiçêo</li>
-              </ul>
-            </div>
-            <div class="bg-red-500/10 rounded-lg p-4 border border-red-500/30">
-              <h4 class="text-red-400 font-semibold mb-2">O que precisa mudar:</h4>
-              <ul class="text-neutral-300 text-sm space-y-1">
-                <li>- Privacidade é objeçêo #1 (resolver antes)</li>
-                <li>- Integraçêo com planos nêo pode falhar</li>
-                <li>- Preço precisa de justificativa clara</li>
-                <li>- Messaging tech-only nêo funciona para massa</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="bg-dark-700 rounded-lg p-4 border border-dark-600">
-            <h4 class="text-amber-400 font-semibold mb-2">Conceitos-chave:</h4>
-            <ul class="text-neutral-300 text-sm space-y-1">
-              <li>- <strong>Priorizaçêo por impacto:</strong> Resolver privacidade vale mais que qualquer feature nova</li>
-              <li>- <strong>Plano de contingência:</strong> Se a objeçêo de privacidade viralizar, ter resposta pronta</li>
-              <li>- <strong>Iteraçêo:</strong> Rodar nova simulaçêo após ajustes para validar melhorias</li>
-              <li>- <strong>ROI da simulaçêo:</strong> Custo da simulaçêo vs custo de lançamento fracassado</li>
-            </ul>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- Navigation -->
-    <div class="flex justify-between items-center pt-6">
-      <a href="modulo-4-1.html" class="text-amber-400 hover:text-amber-300 transition-colors">← Crise de Reputaçêo</a>
-      <a href="modulo-4-3.html" class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors">Próximo: Mudança de Política →</a>
-    </div>
-
-  </section>
-
-  <!-- Footer -->
-  <footer class="border-t border-dark-700 py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-      <p>🐟 Ecossistema MiroFish &mdash; Curso desenvolvido por <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">ARCKHÉ AI</a></p>
-    </div>
-  </footer>
-
-  <script>
-    function toggleTopic(button) {
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-amber-400{color:#6c67bd}html:not(.dark) .bg-amber-500\/20{background-color:rgba(217,119,6,.12)}html:not(.dark) .bg-amber-500\/10{background-color:rgba(217,119,6,.08)}html:not(.dark) .border-amber-500\/30{border-color:rgba(217,119,6,.25)}html:not(.dark) .hover\:bg-amber-500\/30:hover{background-color:rgba(217,119,6,.18)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"> <span class="text-2xl">🐟</span> <span class="font-bold text-lg hidden sm:inline">Ecossistema MiroFish</span> </a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a> <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Aplicações</span></a> <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Avançado</span></a> <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Exemplos</span></a> <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Instalação</span></a> <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <section class="bg-gradient-to-b from-amber-900/30 to-dark-900 border-b border-amber-500/30"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10"> <div class="flex items-center space-x-3 mb-3"> <a href="index.html" class="text-amber-400 hover:text-amber-300 text-sm">← Trilha 4</a> <span class="text-neutral-600">|</span> <span class="bg-amber-500/20 text-amber-400 px-3 py-1 rounded-full text-sm font-semibold border border-amber-500/30">Módulo 4.2</span> </div> <h1 class="text-2xl font-bold text-neutral-100 mb-2">🚀 Testando o Lançamento de um Produto</h1> <p class="text-neutral-400">Simule reações do mercado antes do launch day: crie personas, teste messaging e ajuste sua estratégia com dados.</p> </div> </section> <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6"> <div class="topic-item bg-dark-800 rounded-xl border border-dark-700 overflow-hidden"> <button onclick="toggleTopic(this)" class="w-full flex items-center justify-start space-x-4 p-5 hover:bg-amber-500/10 transition-colors text-left"> <span class="bg-amber-500/20 text-amber-400 w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">1</span> <div> <h3 class="font-semibold text-neutral-100">📋 Definindo o Cenário - Documento-semente com descrição do produto</h3> <p class="text-sm text-neutral-400 mt-1">O ponto de partida: descrevendo o produto para o MiroFish</p> </div> </button> <div class="topic-explanation px-5 pb-5"> <div class="space-y-4"> <div class="bg-dark-700 rounded-lg p-4 border border-dark-600"> <h4 class="text-amber-400 font-semibold mb-2">O que é:</h4> <p class="text-neutral-300 text-sm">O documento-semente para lançamento de produto é o briefing completo: nome do produto, categoria, preço, público-alvo, funcionalidades-chave, diferencial competitivo e estratégia de go-to-market. Quanto mais detalhado, mais realista será a simulação.</p> </div> <div class="bg-amber-500/10 rounded-lg p-4 border border-amber-500/30"> <h4 class="text-amber-400 font-semibold mb-3">Exemplo: Documento-Semente para App de Saúde</h4> <div class="bg-dark-800 rounded-lg p-4 text-sm text-neutral-300 space-y-2 font-mono"> <div><span class="text-amber-400">Produto:</span> VitaTrack Pro</div> <div><span class="text-amber-400">Categoria:</span> Saúde e Bem-estar / App Mobile</div> <div><span class="text-amber-400">Preço:</span> R$29,90/mês (freemium com versão limitada)</div> <div><span class="text-amber-400">Público:</span> 25-45 anos, classe B, interesse em saúde preventiva</div> <div><span class="text-amber-400">Funcionalidades:</span> IA analisa exames de sangue e sugere hábitos</div> <div><span class="text-amber-400">Diferencial:</span> Integração com planos de saúde para desconto</div> <div><span class="text-amber-400">Concorrentes:</span> Samsung Health, Apple Health, Cuidar+</div> <div><span class="text-amber-400">Launch:</span> Campanha de influenciadores fitness + PR tech</div> </div> </div> <div class="bg-dark-700 rounded-lg p-4 border border-dark-600"> <h4 class="text-amber-400 font-semibold mb-2">Conceitos-chave:</h4> <ul class="text-neutral-300 text-sm space-y-1"> <li>- <strong>Completude do documento:</strong> Incluir preço, público, funcionalidade E posicionamento</li> <li>- <strong>Contexto competitivo:</strong> Mencionar concorrentes permite que agentes façam comparações</li> <li>- <strong>Métricas de sucesso:</strong> Definir o que "sucesso" significa antes de simular</li> <li>- <strong>Versão beta do documento:</strong> Iterar o documento-semente com base em simulações anteriores</li> </ul> </div> </div> </div> </div> <div class="topic-item bg-dark-800 rounded-xl border border-dark-700 overflow-hidden"> <button onclick="toggleTopic(this)" class="w-full flex items-center justify-start space-x-4 p-5 hover:bg-amber-500/10 transition-colors text-left"> <span class="bg-amber-500/20 text-amber-400 w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">2</span> <div> <h3 class="font-semibold text-neutral-100">🎭 Criando as Personas - Agentes representando diferentes públicos-alvo</h3> <p class="text-sm text-neutral-400 mt-1">Cada público-alvo vira um agente com comportamento realista</p> </div> </button> <div class="topic-explanation px-5 pb-5"> <div class="space-y-4"> <div class="bg-dark-700 rounded-lg p-4 border border-dark-600"> <h4 class="text-amber-400 font-semibold mb-2">O que é:</h4> <p class="text-neutral-300 text-sm">O MiroFish cria agentes que representam segmentos reais do mercado. Cada agente tem perfil demográfico, comportamento de compra, nível de influência e threshold de adoção. Para o VitaTrack Pro, criamos 150 agentes em 6 categorias.</p> </div> <div class="bg-amber-500/10 rounded-lg p-4 border border-amber-500/30"> <h4 class="text-amber-400 font-semibold mb-3">Perfis de Agentes Criados:</h4> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"> <div class="text-amber-400 font-semibold text-sm mb-1">Early Adopters (20)</div> <p class="text-neutral-400 text-xs">Tech-savvy, testam tudo, alta influência no Twitter. Dispostos a pagar premium.</p> </div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"> <div class="text-amber-400 font-semibold text-sm mb-1">Fitness Enthusiasts (35)</div> <p class="text-neutral-400 text-xs">Já usam apps de saúde, comparam features obsessivamente. Exigentes com UX.</p> </div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"> <div class="text-amber-400 font-semibold text-sm mb-1">Mainstream Users (40)</div> <p class="text-neutral-400 text-xs">Interesse casual em saúde. Sensíveis a preço. Precisam de prova social.</p> </div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"> <div class="text-amber-400 font-semibold text-sm mb-1">Céticos (25)</div> <p class="text-neutral-400 text-xs">Questionam privacidade de dados de saúde. Comparam com alternativas gratuitas.</p> </div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"> <div class="text-amber-400 font-semibold text-sm mb-1">Influenciadores (15)</div> <p class="text-neutral-400 text-xs">Fitness/tech influencers. Alta audiência, avaliam se vale a parceria.</p> </div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"> <div class="text-amber-400 font-semibold text-sm mb-1">Concorrentes (15)</div> <p class="text-neutral-400 text-xs">Representam reações competitivas: contra-messaging, promoções, FUD.</p> </div> </div> </div> <div class="bg-dark-700 rounded-lg p-4 border border-dark-600"> <h4 class="text-amber-400 font-semibold mb-2">Conceitos-chave:</h4> <ul class="text-neutral-300 text-sm space-y-1"> <li>- <strong>Threshold de adoção:</strong> Quantas avaliações positivas cada persona precisa ver antes de adotar</li> <li>- <strong>Rede de influência:</strong> Quem influencia quem (early adopters influenciam mainstream)</li> <li>- <strong>Behavioral traits:</strong> Impulsivo vs analítico, social vs individual, leal vs switch-prone</li> <li>- <strong>Representatividade:</strong> A proporção de personas deve refletir o mercado real</li> </ul> </div> </div> </div> </div> <div class="topic-item bg-dark-800 rounded-xl border border-dark-700 overflow-hidden"> <button onclick="toggleTopic(this)" class="w-full flex items-center justify-start space-x-4 p-5 hover:bg-amber-500/10 transition-colors text-left"> <span class="bg-amber-500/20 text-amber-400 w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">3</span> <div> <h3 class="font-semibold text-neutral-100">📱 Simulação em Redes Sociais - Twitter e Reddit reagindo ao lançamento</h3> <p class="text-sm text-neutral-400 mt-1">Agentes publicam, comentam e interagem como usuários reais</p> </div> </button> <div class="topic-explanation px-5 pb-5"> <div class="space-y-4"> <div class="bg-dark-700 rounded-lg p-4 border border-dark-600"> <h4 class="text-amber-400 font-semibold mb-2">O que é:</h4> <p class="text-neutral-300 text-sm">A simulação é executada em 8 rodadas (equivalentes a 14 dias pós-lançamento). Os agentes publicam tweets, criam threads no Reddit, fazem reviews e interagem entre si. O sistema simula viralização orgânica, algoritmo de recomendação e efeito de rede.</p> </div> <div class="bg-amber-500/10 rounded-lg p-4 border border-amber-500/30"> <h4 class="text-amber-400 font-semibold mb-3">Exemplos de Posts Gerados pela Simulação:</h4> <div class="space-y-3"> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"> <div class="flex items-center space-x-2 mb-1"> <span class="text-blue-400 text-xs font-semibold">@techlover_sp</span> <span class="text-neutral-500 text-xs">Early Adopter | Twitter</span> </div> <p class="text-neutral-300 text-sm">"Testei o VitaTrack Pro por 3 dias. A análise de exames é absurdamente precisa. A integração com plano de saúde que promete desconto ainda não funciona no Unimed. 7/10 por enquanto."</p> <div class="text-xs text-neutral-500 mt-1">234 likes | 45 retweets | 12 replies</div> </div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"> <div class="flex items-center space-x-2 mb-1"> <span class="text-orange-400 text-xs font-semibold">u/privacidade_acima</span> <span class="text-neutral-500 text-xs">Cético | Reddit r/privacidade</span> </div> <p class="text-neutral-300 text-sm">"O VitaTrack quer acesso aos seus exames de sangue E integração com plano de saúde? Alguém leu os termos de uso? Seus dados de saúde vão para onde exatamente?"</p> <div class="text-xs text-neutral-500 mt-1">567 upvotes | 89 comentários | Top do dia</div> </div> <div class="bg-dark-800 rounded-lg p-3 border border-dark-600"> <div class="flex items-center space-x-2 mb-1"> <span class="text-green-400 text-xs font-semibold">@fitcoach_mari</span> <span class="text-neutral-500 text-xs">Influenciadora | Twitter/Instagram</span> </div> <p class="text-neutral-300 text-sm">"Recebi o VitaTrack Pro para testar. A IA identificou que minha vitamina D estava baixa ANTES do meu médico. Vou fazer um review completo no canal amanhê."</p> <div class="text-xs text-neutral-500 mt-1">1.2k likes | 312 retweets | 78 replies</div> </div> </div> </div> <div class="bg-dark-700 rounded-lg p-4 border border-dark-600"> <h4 class="text-amber-400 font-semibold mb-2">Conceitos-chave:</h4> <ul class="text-neutral-300 text-sm space-y-1"> <li>- <strong>Engajamento simulado:</strong> Likes, retweets e comments seguem distribuições realistas</li> <li>- <strong>Algoritmo de visibilidade:</strong> Posts com mais engajamento alcançam mais agentes</li> <li>- <strong>Thread formation:</strong> Debates orgânicos surgem quando agentes discordam</li> <li>- <strong>Cross-platform:</strong> Posts no Reddit influenciam discussões no Twitter e vice-versa</li> </ul> </div> </div> </div> </div> <div class="topic-item bg-dark-800 rounded-xl border border-dark-700 overflow-hidden"> <button onclick="toggleTopic(this)" class="w-full flex items-center justify-start space-x-4 p-5 hover:bg-amber-500/10 transition-colors text-left"> <span class="bg-amber-500/20 text-amber-400 w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">4</span> <div> <h3 class="font-semibold text-neutral-100">📊 Análise de Sentimento - Quem apoia, quem critica, quem ignora</h3> <p class="text-sm text-neutral-400 mt-1">Segmentando reações por persona e plataforma</p> </div> </button> <div class="topic-explanation px-5 pb-5"> <div class="space-y-4"> <div class="bg-dark-700 rounded-lg p-4 border border-dark-600"> <h4 class="text-amber-400 font-semibold mb-2">O que é:</h4> <p class="text-neutral-300 text-sm">O BettaFish processa todos os posts simulados e gera uma análise segmentada: sentimento por tipo de persona, por plataforma, por funcionalidade discutida e por fase do lançamento. O resultado mostra não apenas o "quanto", mas o "porquê".</p> </div> <div class="bg-amber-500/10 rounded-lg p-4 border border-amber-500/30"> <h4 class="text-amber-400 font-semibold mb-3">Sentimento por Segmento:</h4> <div class="space-y-2 text-sm"> <div class="flex items-center justify-between bg-dark-800 rounded-lg p-3"> <span class="text-neutral-300">Early Adopters</span> <div class="flex items-center space-x-2"> <div class="w-32 bg-dark-600 rounded-full h-2"><div class="bg-green-500 h-2 rounded-full" style="width:78%"></div></div> <span class="text-green-400 text-xs font-mono">+78%</span> </div> </div> <div class="flex items-center justify-between bg-dark-800 rounded-lg p-3"> <span class="text-neutral-300">Fitness Enthusiasts</span> <div class="flex items-center space-x-2"> <div class="w-32 bg-dark-600 rounded-full h-2"><div class="bg-green-500 h-2 rounded-full" style="width:62%"></div></div> <span class="text-green-400 text-xs font-mono">+62%</span> </div> </div> <div class="flex items-center justify-between bg-dark-800 rounded-lg p-3"> <span class="text-neutral-300">Mainstream Users</span> <div class="flex items-center space-x-2"> <div class="w-32 bg-dark-600 rounded-full h-2"><div class="bg-yellow-500 h-2 rounded-full" style="width:35%"></div></div> <span class="text-yellow-400 text-xs font-mono">+35%</span> </div> </div> <div class="flex items-center justify-between bg-dark-800 rounded-lg p-3"> <span class="text-neutral-300">Céticos</span> <div class="flex items-center space-x-2"> <div class="w-32 bg-dark-600 rounded-full h-2"><div class="bg-red-500 h-2 rounded-full" style="width:45%"></div></div> <span class="text-red-400 text-xs font-mono">-45%</span> </div> </div> </div> </div> <div class="bg-dark-700 rounded-lg p-4 border border-dark-600"> <h4 class="text-amber-400 font-semibold mb-2">Top 3 Objeções Identificadas:</h4> <ol class="text-neutral-300 text-sm space-y-2"> <li><strong>1. Privacidade de dados de saúde (mencionada 43% das vezes)</strong> - Céticos e mainstream querem saber exatamente para onde vão os dados de exames</li> <li><strong>2. Preço vs alternativas gratuitas (28%)</strong> - Samsung Health é grátis. Por que pagar R$29,90/mês?</li> <li><strong>3. Integração com planos de saúde não funciona (19%)</strong> - Early adopters testaram e a feature principal não entregou</li> </ol> </div> <div class="bg-dark-700 rounded-lg p-4 border border-dark-600"> <h4 class="text-amber-400 font-semibold mb-2">Conceitos-chave:</h4> <ul class="text-neutral-300 text-sm space-y-1"> <li>- <strong>Mapa de objeções:</strong> Lista priorizada de razões para não comprar</li> <li>- <strong>Advocates naturais:</strong> Quem defende o produto espontaneamente (e por quê)</li> <li>- <strong>Silent majority:</strong> 40% dos agentes não se pronunciaram - entender a indiferença é crucial</li> <li>- <strong>Tipping point:</strong> O momento em que o sentimento coletivo muda de direção</li> </ul> </div> </div> </div> </div> <div class="topic-item bg-dark-800 rounded-xl border border-dark-700 overflow-hidden"> <button onclick="toggleTopic(this)" class="w-full flex items-center justify-start space-x-4 p-5 hover:bg-amber-500/10 transition-colors text-left"> <span class="bg-amber-500/20 text-amber-400 w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">5</span> <div> <h3 class="font-semibold text-neutral-100">🔄 Teste A/B de Messaging - Diferentes posicionamentos, diferentes reações</h3> <p class="text-sm text-neutral-400 mt-1">Testando variantes de comunicação antes do lançamento</p> </div> </button> <div class="topic-explanation px-5 pb-5"> <div class="space-y-4"> <div class="bg-dark-700 rounded-lg p-4 border border-dark-600"> <h4 class="text-amber-400 font-semibold mb-2">O que é:</h4> <p class="text-neutral-300 text-sm">Executamos 3 simulações idênticas variando apenas o posicionamento do produto. Cada variante gera reações diferentes dos mesmos agentes, permitindo identificar qual messaging ressoa melhor com cada segmento.</p> </div> <div class="bg-amber-500/10 rounded-lg p-4 border border-amber-500/30"> <h4 class="text-amber-400 font-semibold mb-3">3 Variantes de Posicionamento:</h4> <div class="grid grid-cols-1 md:grid-cols-3 gap-3"> <div class="bg-dark-800 rounded-lg p-4 border border-blue-500/30"> <h5 class="text-blue-400 font-semibold text-sm mb-2">Variante A: Tech-first</h5> <p class="text-neutral-300 text-xs mb-2">"IA de última geração analisa seus exames com precisão médica"</p> <div class="text-xs text-neutral-400 space-y-1"> <div>Early Adopters: <span class="text-green-400">+85%</span></div> <div>Mainstream: <span class="text-yellow-400">+22%</span></div> <div>Céticos: <span class="text-red-400">-55%</span></div> <div><strong>Net: +31%</strong></div> </div> </div> <div class="bg-dark-800 rounded-lg p-4 border border-green-500/30"> <h5 class="text-green-400 font-semibold text-sm mb-2">Variante B: Saúde-first</h5> <p class="text-neutral-300 text-xs mb-2">"Cuide da sua saúde preventivamente e economize no plano"</p> <div class="text-xs text-neutral-400 space-y-1"> <div>Early Adopters: <span class="text-green-400">+60%</span></div> <div>Mainstream: <span class="text-green-400">+58%</span></div> <div>Céticos: <span class="text-yellow-400">-25%</span></div> <div><strong>Net: +47%</strong></div> </div> </div> <div class="bg-dark-800 rounded-lg p-4 border border-purple-500/30"> <h5 class="text-purple-400 font-semibold text-sm mb-2">Variante C: Economia-first</h5> <p class="text-neutral-300 text-xs mb-2">"Desconto no plano de saúde paga o app em 2 meses"</p> <div class="text-xs text-neutral-400 space-y-1"> <div>Early Adopters: <span class="text-yellow-400">+40%</span></div> <div>Mainstream: <span class="text-green-400">+65%</span></div> <div>Céticos: <span class="text-yellow-400">-15%</span></div> <div><strong>Net: +52%</strong></div> </div> </div> </div> </div> <div class="bg-dark-700 rounded-lg p-4 border border-dark-600"> <h4 class="text-amber-400 font-semibold mb-2">Conceitos-chave:</h4> <ul class="text-neutral-300 text-sm space-y-1"> <li>- <strong>A/B simulado:</strong> Testar variantes em simulação é 1000x mais barato que A/B real</li> <li>- <strong>Segmented messaging:</strong> Variante B para massa, Variante A para early adopters</li> <li>- <strong>Emotional resonance:</strong> Saúde e economia geram mais conexão emocional que tech</li> <li>- <strong>Net sentiment:</strong> Combinação ponderada do sentimento de todos os segmentos</li> </ul> </div> </div> </div> </div> <div class="topic-item bg-dark-800 rounded-xl border border-dark-700 overflow-hidden"> <button onclick="toggleTopic(this)" class="w-full flex items-center justify-start space-x-4 p-5 hover:bg-amber-500/10 transition-colors text-left"> <span class="bg-amber-500/20 text-amber-400 w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">6</span> <div> <h3 class="font-semibold text-neutral-100">💡 Ajustando Antes de Lançar - Insights práticos para otimização</h3> <p class="text-sm text-neutral-400 mt-1">Traduzindo dados de simulação em ações concretas</p> </div> </button> <div class="topic-explanation px-5 pb-5"> <div class="space-y-4"> <div class="bg-dark-700 rounded-lg p-4 border border-dark-600"> <h4 class="text-amber-400 font-semibold mb-2">O que é:</h4> <p class="text-neutral-300 text-sm">Com base nos dados de simulação, compilamos um plano de ação com 7 ajustes prioritários para o VitaTrack Pro. Cada ajuste é ranqueado por impacto esperado e dificuldade de implementação.</p> </div> <div class="bg-amber-500/10 rounded-lg p-4 border border-amber-500/30"> <h4 class="text-amber-400 font-semibold mb-3">Plano de Ação Pré-Lançamento:</h4> <div class="space-y-2 text-sm"> <div class="flex items-start space-x-3 bg-dark-800 rounded-lg p-3 border border-dark-600"> <span class="bg-red-500/20 text-red-400 px-2 py-0.5 rounded text-xs font-semibold flex-shrink-0">URGENTE</span> <div class="text-neutral-300">Publicar política de privacidade detalhada e obter certificação LGPD antes do launch</div> </div> <div class="flex items-start space-x-3 bg-dark-800 rounded-lg p-3 border border-dark-600"> <span class="bg-red-500/20 text-red-400 px-2 py-0.5 rounded text-xs font-semibold flex-shrink-0">URGENTE</span> <div class="text-neutral-300">Garantir integração funcional com pelo menos 3 planos de saúde antes do launch</div> </div> <div class="flex items-start space-x-3 bg-dark-800 rounded-lg p-3 border border-dark-600"> <span class="bg-orange-500/20 text-orange-400 px-2 py-0.5 rounded text-xs font-semibold flex-shrink-0">ALTO</span> <div class="text-neutral-300">Usar messaging "Saúde-first" para público mainstream e "Tech-first" para early adopters</div> </div> <div class="flex items-start space-x-3 bg-dark-800 rounded-lg p-3 border border-dark-600"> <span class="bg-orange-500/20 text-orange-400 px-2 py-0.5 rounded text-xs font-semibold flex-shrink-0">ALTO</span> <div class="text-neutral-300">Preparar FAQ público sobre "onde seus dados ficam" antes que a pergunta viralize</div> </div> <div class="flex items-start space-x-3 bg-dark-800 rounded-lg p-3 border border-dark-600"> <span class="bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded text-xs font-semibold flex-shrink-0">MÉDIO</span> <div class="text-neutral-300">Adicionar comparativo "VitaTrack vs Samsung Health" na landing page</div> </div> </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <div class="bg-green-500/10 rounded-lg p-4 border border-green-500/30"> <h4 class="text-green-400 font-semibold mb-2">O que a simulação validou:</h4> <ul class="text-neutral-300 text-sm space-y-1"> <li>+ Demanda real pelo produto existe</li> <li>+ Influenciadores fitness são canal ideal</li> <li>+ Análise de exames é a feature "wow"</li> <li>+ Modelo freemium funciona para aquisição</li> </ul> </div> <div class="bg-red-500/10 rounded-lg p-4 border border-red-500/30"> <h4 class="text-red-400 font-semibold mb-2">O que precisa mudar:</h4> <ul class="text-neutral-300 text-sm space-y-1"> <li>- Privacidade é objeção #1 (resolver antes)</li> <li>- Integração com planos não pode falhar</li> <li>- Preço precisa de justificativa clara</li> <li>- Messaging tech-only não funciona para massa</li> </ul> </div> </div> <div class="bg-dark-700 rounded-lg p-4 border border-dark-600"> <h4 class="text-amber-400 font-semibold mb-2">Conceitos-chave:</h4> <ul class="text-neutral-300 text-sm space-y-1"> <li>- <strong>Priorização por impacto:</strong> Resolver privacidade vale mais que qualquer feature nova</li> <li>- <strong>Plano de contingência:</strong> Se a objeção de privacidade viralizar, ter resposta pronta</li> <li>- <strong>Iteração:</strong> Rodar nova simulação após ajustes para validar melhorias</li> <li>- <strong>ROI da simulação:</strong> Custo da simulação vs custo de lançamento fracassado</li> </ul> </div> </div> </div> </div> <div class="flex justify-between items-center pt-6"> <a href="modulo-4-1.html" class="text-amber-400 hover:text-amber-300 transition-colors">← Crise de Reputação</a> <a href="modulo-4-3.html" class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors">Próximo: Mudança de Política →</a> </div> </section> <footer class="border-t border-dark-700 py-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>🐟 Ecossistema MiroFish &mdash; Curso desenvolvido por <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">Arckhé</a></p> </div> </footer> <script> function toggleTopic(button) {
       const topicItem = button.closest('.topic-item');
       const explanation = topicItem.querySelector('.topic-explanation');
       const moduleCard = button.closest('.bg-dark-800');
@@ -532,8 +44,45 @@
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
     const html = document.documentElement;
     if (localStorage.getItem('theme') === 'light' || (!localStorage.getItem('theme') && !html.classList.contains('dark'))) { themeToggleDarkIcon.classList.remove('hidden'); html.classList.remove('dark'); } else { themeToggleLightIcon.classList.remove('hidden'); }
-    themeToggle.addEventListener('click', () => { themeToggleDarkIcon.classList.toggle('hidden'); themeToggleLightIcon.classList.toggle('hidden'); html.classList.toggle('dark'); localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light'); });
-  </script>
-
-</body>
-</html>
+    themeToggle.addEventListener('click', () => { themeToggleDarkIcon.classList.toggle('hidden'); themeToggleLightIcon.classList.toggle('hidden'); html.classList.toggle('dark'); localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light'); }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
