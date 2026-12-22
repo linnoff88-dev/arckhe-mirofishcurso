@@ -1,22 +1,22 @@
-[![arckhe-mirofishcurso — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-mirofishcurso/)
-
 # arckhe-mirofishcurso — ARCKHÉ AI
 
-Conteúdo do ecossistema **ARCKHÉ AI** publicado neste repositório.
+[![arckhe-mirofishcurso](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-mirofishcurso/)
 
-**URL:** https://linnoff88-dev.github.io/arckhe-mirofishcurso/
+**Conteúdo completo:** [https://linnoff88-dev.github.io/arckhe-mirofishcurso/](https://linnoff88-dev.github.io/arckhe-mirofishcurso/)
 
-## Estrutura
+## O que há neste repositório
 
-| Pasta | Conteúdo |
-|---|---|
-| `curso/` | Conteúdo publicado |
+- `curso`
+- `index.html`
 
-## Navegação
+## Na mesma família (N13)
 
-- [Página publicada](https://linnoff88-dev.github.io/arckhe-mirofishcurso/)
-- [Repositório](https://github.com/linnoff88-dev/arckhe-mirofishcurso)
+Outros projetos do núcleo **N13** — Educação ARCKHÉ (cursos temáticos avulsos):
+
+- [curso-monetizacao](https://linnoff88-dev.github.io/arckhe-curso-monetizacao/guia/)
+- [do-prompt-ao-papel](https://linnoff88-dev.github.io/arckhe-do-prompt-ao-papel/guia/)
+- [curso-cinema-ia](https://linnoff88-dev.github.io/arckhe-curso-cinema-ia/guia/)
 
 ---
 
-ARCKHÉ AI · [linnoff88-dev/arckhe-mirofishcurso](https://github.com/linnoff88-dev/arckhe-mirofishcurso)
+ARCKHÉ AI · [arckhe-mirofishcurso](https://github.com/linnoff88-dev/arckhe-mirofishcurso)
